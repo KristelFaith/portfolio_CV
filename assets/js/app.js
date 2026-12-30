@@ -13,18 +13,35 @@
             document.title = getPrintFileName();
         }
 
+        function ensurePrintCv() {
+            if (document.getElementById('printCv')) return;
+            const template = document.getElementById('printCvTemplate');
+            if (!template) return;
+            template.parentNode.insertBefore(template.content.cloneNode(true), template);
+        }
+
+        function removePrintCv() {
+            const printCv = document.getElementById('printCv');
+            if (printCv) printCv.remove();
+        }
+
         // Set the document title before opening the native print dialog so browsers
         // can use it as the suggested PDF filename.
         function preparePrint() {
             window.clearTimeout(printTitleTimer);
             updateDocumentTitle();
+            ensurePrintCv();
             printTitleTimer = window.setTimeout(() => window.print(), 120);
         }
 
-        window.addEventListener('beforeprint', updateDocumentTitle);
+        window.addEventListener('beforeprint', () => {
+            updateDocumentTitle();
+            ensurePrintCv();
+        });
         window.addEventListener('afterprint', () => {
             window.clearTimeout(printTitleTimer);
             document.title = defaultDocumentTitle;
+            removePrintCv();
         });
 
         // Toggle Language (EN / UA)

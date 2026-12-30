@@ -19,12 +19,14 @@
       btn.onclick = (event) => {
         event.preventDefault();
         event.stopPropagation();
+        if (typeof ensurePrintCv === 'function') ensurePrintCv();
         window.print();
       };
     }
 
     // Якщо в коді є функція preparePrint(), перезаписуємо її
     window.preparePrint = function () {
+      if (typeof ensurePrintCv === 'function') ensurePrintCv();
       window.print();
     };
   });
