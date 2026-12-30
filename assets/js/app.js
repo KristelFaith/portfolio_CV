@@ -1,5 +1,6 @@
         // State Management
         let currentLang = 'EN';
+        const languageStorageKey = 'portfolioLanguage';
         const defaultDocumentTitle = document.title;
         let printTitleTimer;
 
@@ -27,8 +28,8 @@
         });
 
         // Toggle Language (EN / UA)
-        function toggleLanguage() {
-            currentLang = currentLang === 'EN' ? 'UA' : 'EN';
+        function applyLanguage(language, announce = true) {
+            currentLang = language === 'UA' ? 'UA' : 'EN';
             const languageLabels = {
                 EN: 'UA / EN',
                 UA: 'EN / UA'
@@ -61,7 +62,16 @@
                 EN: 'Language switched to English',
                 UA: 'Мову змінено на українську'
             };
-            showToast(languageMessages[currentLang]);
+            try {
+                localStorage.setItem(languageStorageKey, currentLang);
+            } catch (error) {
+                // Language switching still works when storage is unavailable.
+            }
+            if (announce) showToast(languageMessages[currentLang]);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'EN' ? 'UA' : 'EN');
         }
 
         // Toggle Mobile Navigation Drawer
@@ -323,6 +333,24 @@
             }
         };
 
+        const modalTrigger = new WeakMap();
+
+        function openModal(modal, trigger) {
+            modalTrigger.set(modal, trigger || document.activeElement);
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            const closeButton = modal.querySelector('[aria-label^="Close"]');
+            if (closeButton) closeButton.focus();
+        }
+
+        function closeModal(modal) {
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            const trigger = modalTrigger.get(modal);
+            if (trigger && typeof trigger.focus === 'function') trigger.focus();
+        }
+
         function openWorkModal(workId) {
             const detail = workDetails[workId];
             if (!detail) return;
@@ -340,13 +368,11 @@
                 : '';
             document.getElementById('workModalBody').innerHTML = contributionMarkup + paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('');
             document.getElementById('workModalTags').innerHTML = detail.tags.map(tag => `<span class="glass-pill px-2.5 py-1 rounded-md text-[11px] font-mono text-amber-300">${tag}</span>`).join('');
-            document.getElementById('workModal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
+            openModal(document.getElementById('workModal'), document.activeElement);
         }
 
         function closeWorkModal() {
-            document.getElementById('workModal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
+            closeModal(document.getElementById('workModal'));
         }
 
         document.querySelectorAll('.work-card').forEach(card => {
@@ -364,7 +390,10 @@
         });
 
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') closeWorkModal();
+            if (event.key !== 'Escape') return;
+            const openModalElement = [document.getElementById('workModal'), document.getElementById('interestModal'), document.getElementById('contactQrModal')]
+                .find(modal => !modal.classList.contains('hidden'));
+            if (openModalElement) closeModal(openModalElement);
         });
 
         document.querySelectorAll('.work-filter').forEach(button => {
@@ -433,13 +462,11 @@
             const languageIndex = currentLang === 'UA' ? 1 : 0;
             document.getElementById('interestModalTitle').textContent = detail.title[languageIndex];
             document.getElementById('interestModalBody').textContent = detail.body[languageIndex];
-            document.getElementById('interestModal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
+            openModal(document.getElementById('interestModal'), document.activeElement);
         }
 
         function closeInterestModal() {
-            document.getElementById('interestModal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
+            closeModal(document.getElementById('interestModal'));
         }
 
         document.querySelectorAll('.interest-card').forEach(card => {
@@ -450,14 +477,12 @@
         });
 
         const contactQrModal = document.getElementById('contactQrModal');
-        document.querySelector('[data-open-contact-qr]').addEventListener('click', () => {
-            contactQrModal.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
+        document.querySelector('[data-open-contact-qr]').addEventListener('click', event => {
+            openModal(contactQrModal, event.currentTarget);
         });
         document.querySelectorAll('[data-close-contact-qr]').forEach(element => {
             element.addEventListener('click', () => {
-                contactQrModal.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
+                closeModal(contactQrModal);
             });
         });
 
@@ -562,5 +587,15 @@
                 if (detail && detail.classList.contains('hidden')) {
                     firstToggle.click();
                 }
+            }
+
+            let savedLanguage = null;
+            try {
+                savedLanguage = localStorage.getItem(languageStorageKey);
+            } catch (error) {
+                savedLanguage = null;
+            }
+            if (savedLanguage === 'UA' || savedLanguage === 'EN') {
+                applyLanguage(savedLanguage, false);
             }
         });
