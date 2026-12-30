@@ -67,7 +67,13 @@
         // Toggle Mobile Navigation Drawer
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
+            const toggle = document.getElementById('mobileMenuToggle');
             menu.classList.toggle('hidden');
+            const isOpen = !menu.classList.contains('hidden');
+            if (toggle) {
+                toggle.setAttribute('aria-expanded', String(isOpen));
+                toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+            }
         }
 
         // Clipboard Copy Helper

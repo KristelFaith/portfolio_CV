@@ -3,21 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio and CV of Kristina Vadovska — AI prompt and workflow engineer, web and software developer, writer and creative technologist.">
+    <meta name="author" content="Kristina Vadovska">
+    <meta name="theme-color" content="#060913">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://kristelfaith.github.io/portfolio_CV/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="uk_UA">
+    <meta property="og:title" content="Kristina Vadovska — Portfolio & CV">
+    <meta property="og:description" content="AI prompt engineering, agentic workflows, web development, writing and creative technology.">
+    <meta property="og:url" content="https://kristelfaith.github.io/portfolio_CV/">
+    <meta property="og:image" content="https://kristelfaith.github.io/portfolio_CV/assets/images/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kristina Vadovska — Portfolio & CV">
+    <meta name="twitter:description" content="AI prompt engineering, agentic workflows, web development, writing and creative technology.">
+    <meta name="twitter:image" content="https://kristelfaith.github.io/portfolio_CV/assets/images/social-preview.png">
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Kristina Vadovska",
+      "url": "https://kristelfaith.github.io/portfolio_CV/",
+      "jobTitle": "Lead AI and Prompt Engineer, Web and Software Developer",
+      "email": "mailto:bussineskristel@gmail.com",
+      "knowsLanguage": ["English", "Ukrainian", "Russian", "German"],
+      "sameAs": [
+        "https://linkedin.com/in/kristina-vadovska-844854313",
+        "https://github.com/KristelFaith"
+      ]
+    }
+    </script>
     <script src="./assets/js/theme.js"></script>
     <!-- Stable document name used by browser print/PDF dialogs. -->
-    <title>CV KRISTINA VADOVSKA</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="./assets/js/tailwind-config.js"></script>
+    <title>Kristina Vadovska — AI Engineer &amp; Web Developer</title>
+    <link rel="stylesheet" href="./assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/tailwind.css">
     <link rel="stylesheet" href="./assets/css/portfolio.css">
 </head>
 <body class="bg-dark-900 text-slate-200 font-sans antialiased min-h-screen relative selection:bg-emerald-500 selection:text-white">
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
     <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
 
     <!-- Glowing Background Atmosphere -->
@@ -72,7 +98,7 @@
                     </button>
 
                     <!-- Mobile Menu Button -->
-                    <button onclick="toggleMobileMenu()" class="md:hidden glass-pill p-2 rounded-lg text-slate-300 hover:text-white">
+                    <button type="button" onclick="toggleMobileMenu()" id="mobileMenuToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="md:hidden glass-pill p-2 rounded-lg text-slate-300 hover:text-white">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
@@ -98,7 +124,7 @@
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 relative z-10 space-y-12 sm:space-y-16">
+    <main id="mainContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 relative z-10 space-y-12 sm:space-y-16">
 
         <section id="hero" class="relative">
             <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10 overflow-hidden relative">
@@ -1002,7 +1028,7 @@
                     </a>
                 </div>
                 <div class="aspect-video overflow-hidden rounded-xl border border-white/10 bg-dark-900">
-                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/k4cYGblUsIU" title="AI drama video on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/k4cYGblUsIU" title="AI drama video on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;" allowfullscreen></iframe>
                 </div>
                 <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="rounded-xl border border-pink-500/20 bg-pink-500/5 p-4">
@@ -1032,7 +1058,7 @@
                     </a>
                 </div>
                 <div class="aspect-video overflow-hidden rounded-xl border border-white/10 bg-dark-900">
-                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/6Nr_9JhwjgY" title="Fanfiction AI video adaptation on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/6Nr_9JhwjgY" title="Fanfiction AI video adaptation on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;" allowfullscreen></iframe>
                 </div>
                 <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
@@ -1066,7 +1092,7 @@
                     </a>
                 </div>
                 <div class="aspect-video overflow-hidden rounded-xl border border-white/10 bg-dark-900">
-                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/bjptIvHY39o" title="Fanfiction AI video adaptation - Part 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/bjptIvHY39o" title="Fanfiction AI video adaptation - Part 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;" allowfullscreen></iframe>
                 </div>
                 <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
@@ -1098,7 +1124,7 @@
                     </a>
                 </div>
                 <div class="aspect-video overflow-hidden rounded-xl border border-white/10 bg-dark-900">
-                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/BuZPgNRqrmk" title="The Fanfiction: The Price of Freedom" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/BuZPgNRqrmk" title="The Fanfiction: The Price of Freedom" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;" allowfullscreen></iframe>
                 </div>
             </article>
 
@@ -1629,12 +1655,12 @@
                 <h3 id="contactQrTitle" class="mt-2 text-2xl font-extrabold text-white" data-en="Scan to connect" data-ua="Скануйте для звʼязку">Scan to connect</h3>
                 <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <a href="https://wa.me/491706689062" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-4 text-center hover:border-emerald-400/50 transition-all">
-                        <img class="mx-auto w-40 h-40 rounded-lg" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=https%3A%2F%2Fwa.me%2F491706689062" alt="WhatsApp QR code">
+                        <img class="mx-auto w-40 h-40 rounded-lg" src="./assets/images/whatsapp-qr.png" alt="QR code for WhatsApp contact" width="220" height="220" loading="lazy">
                         <span class="mt-3 block text-sm font-semibold text-emerald-300">WhatsApp</span>
                         <span class="mt-1 block text-[11px] text-slate-400">+49 170 6689062</span>
                     </a>
                     <a href="https://t.me/Erik_Milton" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-4 text-center hover:border-sky-400/50 transition-all">
-                        <img class="mx-auto w-40 h-40 rounded-lg" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=https%3A%2F%2Ft.me%2FErik_Milton" alt="Telegram QR code">
+                        <img class="mx-auto w-40 h-40 rounded-lg" src="./assets/images/telegram-qr.png" alt="QR code for Telegram contact" width="220" height="220" loading="lazy">
                         <span class="mt-3 block text-sm font-semibold text-sky-300">Telegram</span>
                         <span class="mt-1 block text-[11px] text-slate-400">@Erik_Milton</span>
                     </a>

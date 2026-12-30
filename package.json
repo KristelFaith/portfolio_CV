@@ -1,0 +1,29 @@
+{
+  "name": "portfolio_cv",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./tailwind.input.css -c ./tailwind.config.js -o ./assets/css/tailwind.css --minify",
+    "build": "npm run build:css",
+    "test": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KristelFaith/portfolio_CV.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/KristelFaith/portfolio_CV/issues"
+  },
+  "homepage": "https://github.com/KristelFaith/portfolio_CV#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.1"
+  }
+}
